@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flexbox & CSS Grid Layout - Khmer Fashion</title>
+  
+  <!-- CSS  Start here  -->
+  <style>
+    :root{
+      --bg:#0f1115; 
+      --card:#171a21; 
+      --ink:#e8eefc;
+      --muted:#9fb0d6;
+      --accent:#7aa2ff;
+      --line:rgba(255,255,255,.06);
+      --ring:rgba(122,162,255,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+
+    header{position:sticky; top:0; z-index:10; background:rgba(23,26,33,.9); backdrop-filter:saturate(140%) blur(6px); border-bottom:1px solid var(--line)}
+    .wrap{max-width:1100px; margin:auto; padding:16px clamp(12px,2vw,24px)}
+    .header-bar{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+    .brand{display:flex; align-items:center; gap:12px; min-width:220px}
+    .logo{inline-size:44px; block-size:44px; border-radius:10px; background:linear-gradient(135deg,#7aa2ff,#63e6be); display:grid; place-items:center; font-weight:800; color:#0b1020}
+    .site-title{font-weight:800; letter-spacing:.2px; margin:0}
+    nav{margin-left:auto}
+    .nav{display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:0; list-style:none}
+    .nav a{display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); padding:10px 12px; border-radius:10px; border:1px solid var(--line)}
+    .nav a:hover{background:rgba(255,255,255,.06)}
+
+    .intro{max-width:1100px; margin:16px auto 0; padding:0 clamp(12px,2vw,24px)}
+    .intro p{color:var(--muted); margin:0}
+
+    main{max-width:1100px; margin:auto; padding:16px clamp(12px,2vw,24px) 56px}
+
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+    .tile{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:grid; grid-template-rows:auto 1fr; position:relative}
+    .tile h3{margin:12px 12px 0; font-size:1rem}
+    .media{block-size:200px; inline-size:100%; position:relative; overflow:hidden; border-radius:12px; margin:12px; isolation:isolate; cursor:pointer}
+    .media img{inline-size:100%; block-size:100%; object-fit:cover; display:block; filter:saturate(1.05)}
+    .tile p{color:var(--muted); margin:0 12px 16px}
+
+    .media::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 0 rgba(122,162,255,.4); transition:box-shadow .25s ease, transform .25s ease}
+    .tile:hover .media::after{box-shadow:inset 0 0 0 3px rgba(122,162,255,.35)}
+    .tile:hover .media{transform:translateY(-2px)}
+
+    
+    .feature-video{margin-top:40px}
+    .feature-card{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .feature-head{display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line)}
+    .feature-head h3{margin:0; font-size:1.05rem}
+    .video-frame{position:relative; width:100%; padding-bottom:56.25%; overflow:hidden}
+    .video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+    .feature-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 18px; color:var(--muted)}
+
+
+    .back-link{display:inline-flex; align-items:center; gap:8px; text-decoration:none; border:1px solid var(--line); padding:8px 12px; border-radius:10px; color:var(--ink)}
+    .back-link:hover{background:rgba(255,255,255,.06)}
+
+    footer{max-width:1100px; margin:16px auto 48px; padding:0 clamp(12px,2vw,24px); color:var(--muted)}
+
+    /* Lightbox IMPORTANT DO NOT PUT YET LOL */ 
+    .lightbox{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.72); backdrop-filter:saturate(140%) blur(6px); z-index:50}
+    .lightbox[open]{display:flex}
+    .lightbox-content{position:relative; max-width:min(96vw,1100px); max-height:88vh; border-radius:14px; overflow:hidden; background:#0c0f14; border:1px solid var(--line)}
+    .lightbox-media img{max-width:100%; max-height:85vh; display:block}
+    .lb-close,.lb-prev,.lb-next{position:absolute; top:10px; inline-size:40px; block-size:40px; display:grid; place-items:center; border-radius:10px; border:1px solid var(--line); background:rgba(15,17,21,.7); color:var(--ink); cursor:pointer}
+    .lb-close{right:10px}
+    .lb-prev{left:10px}
+    .lb-next{right:60px}
+  </style>
+</head>
+
+
+<!-- BASIC HTML5  -->
+<body>
+  <header>
+    <div class="wrap header-bar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">FX</div>
+        <h1 class="site-title">Flex + Grid Lab 01 - Khmer Fashion</h1>
+      </div>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a class="back-link" href="https://www.jayaproduction.com">← Back to Main Portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="intro">
+    <p><strong> Bring the past into a new look for Fall 2025 !!! </strong> All images and video are from me as an undergrad years ago at 2010, no AI images back then lol</p>
+  </div>
+
+
+
+  <main>
+    <section id="gallery" class="grid" aria-label="Showcase grid">
+      <article class="tile">
+        <h3>Angkorian Style</h3>
+        <div class="media"><img alt="Angkorian fashion" src="https://live.staticflickr.com/1398/5146949633_8d476154a0_n.jpg"></div>
+        <p>Traditional Angkorian design and detail.</p>
+      </article>
+
+      <article class="tile">
+        <h3>Khmer Modern Fashion</h3>
+        <div class="media"><img alt="Khmer fashion" src="https://live.staticflickr.com/1400/5146949665_8556f454a7_n.jpg"></div>
+        <p>Blending heritage with contemporary styles.</p>
+      </article>
+
+      <article class="tile">
+        <h3>Cultural Showcase</h3>
+        <div class="media"><img alt="Khmer fashion showcase" src="https://live.staticflickr.com/4133/5071408506_b466bf06ab_n.jpg"></div>
+        <p>A vibrant mix of Cambodian fashion expression.</p>
+      </article>
+
+      <article class="tile">
+        <h3>Textile Patterns</h3>
+        <div class="media"><img alt="Khmer textile pattern" src="https://live.staticflickr.com/4086/5009891763_1a2cdbf39b_n.jpg"></div>
+        <p>Rich woven patterns inspired by Khmer heritage.</p>
+      </article>
+
+      <article class="tile">
+        <h3>Angkorian Warrior</h3>
+        <div class="media"><img alt="Festival outfit" src="https://live.staticflickr.com/4073/4884136871_78529e5042_w.jpg"></div>
+        <p>Fashion designed for celebrations and rituals.</p>
+      </article>
+
+      <article class="tile">
+        <h3>Golden Era</h3>
+        <div class="media"><img alt="Khmer golden era" src="https://live.staticflickr.com/1324/5146949605_2a2ce8ae4a_n.jpg"></div>
+        <p>A touch of timeless Khmer elegance.</p>
+      </article>
+    </section>
+
+
+    <section class="feature-video" aria-label="Featured video">
+      <div class="feature-card">
+        <div class="feature-head">
+          <h3>Khmer "Cambodian" Fashion Intro</h3>
+          <a class="back-link" href="https://www.jayaproduction.com">← Back to Main Portfolio</a>
+        </div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/nK2P-DYwYsc?start=1&rel=0" title="YouTube video" allowfullscreen></iframe>
+        </div>
+        <div class="feature-foot">
+          <small>I had 6-8 months to work on it.. and 3 days to set it up !!!</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+
+  <footer>
+    <small>Copyright © 2025 Bulli Sot Portfolio - Jaya Production - All Rights Reserved.</small>
+  </footer>
+
+  <!-- LIGHTBOX remove to update for real -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lb-close" id="lbClose">✕</button>
+      <button class="lb-prev" id="lbPrev">←</button>
+      <button class="lb-next" id="lbNext">→</button>
+      <div class="lightbox-media"><img id="lbImg" alt=""></div>
+    </div>
+  </div>
+
+
+<!-- JAVASCRIPT PRIME LOL  -->
+  <script>
+    const imgEls = [...document.querySelectorAll('#gallery .tile .media img')];
+    const gallery = imgEls.map(img => ({src:img.src, alt:img.alt}));
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const btnClose = document.getElementById('lbClose');
+    const btnPrev = document.getElementById('lbPrev');
+    const btnNext = document.getElementById('lbNext');
+    let index = 0;
+
+    function show(i){
+      index=i;
+      lbImg.src=gallery[i].src;
+      lbImg.alt=gallery[i].alt;
+      lb.style.display='flex';
+    }
+    function close(){lb.style.display='none';}
+    function prev(){index=(index-1+gallery.length)%gallery.length; show(index);}
+    function next(){index=(index+1)%gallery.length; show(index);}
+
+    imgEls.forEach((img,i)=> img.addEventListener('click',()=>show(i)));
+    btnClose.addEventListener('click',close);
+    btnPrev.addEventListener('click',prev);
+    btnNext.addEventListener('click',next);
+    window.addEventListener('keydown',e=>{
+      if(lb.style.display!=='flex')return;
+      if(e.key==='Escape')close();
+      if(e.key==='ArrowLeft')prev();
+      if(e.key==='ArrowRight')next();
+    });
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Khmer Fashion Gallery & Studio Video",
+  "url": "https://www.jayaproduction.com/flex-grid-gallery",
+  "description": "A curated gallery of Khmer fashion and Angkorian-inspired textiles with an HD studio video.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Jaya Production",
+    "url": "https://www.jayaproduction.com"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Bulli Sot",
+    "url": "https://www.jayaproduction.com/about"
+  }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Featured Studio Edit",
+  "description": "Studio cut showcasing Khmer fashion & creative direction.",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/nK2P-DYwYsc/hqdefault.jpg"
+  ],
+  "uploadDate": "2020-01-01",
+  "embedUrl": "https://www.youtube.com/embed/nK2P-DYwYsc",
+  "contentUrl": "https://www.youtube.com/watch?v=nK2P-DYwYsc",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jaya Production",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.jayaproduction.com/icons/icon-512.png"
+    }
+  }
+}
+</script>
+
+
+</body>
+</html>
